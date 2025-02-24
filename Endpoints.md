@@ -1,8 +1,19 @@
-# Curso
+# Endpoints
 
-  ### Endpoints
+## Curso
+
+   ### Atributos
+
+   | Atributo   | Tipo     | Obrigatório | Descrição |
+   |------------|---------|-------------|------------|
+   | `id`     | uuid  | ❌ não       | Id atribuído pelo sistema |
+   | `name`    | string  | ✅ Sim       | Nome do curso |
+   | `totalCredits` | number  | ✅ Sim       | Número de créditos que deve ser atingido para um aluno se formar em determinado curso |
+   | `acronymId` | string | ✅ Sim | sigla que representa o curso |
+
+   ### Endpoints
     
-  1. Consultar as disciplinas do sistemas
+   1. Consultar as disciplinas do sistemas
 
       GET /course
 
@@ -39,6 +50,5 @@
           Se faltar algum parametro obrigatório no corpo da requisição
           
           ![image](https://github.com/user-attachments/assets/701a7bec-c852-4a85-9aab-c41f97124fef)
-
 
       

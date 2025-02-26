@@ -31,7 +31,7 @@
          
         ![image](https://github.com/user-attachments/assets/bb922195-0ba7-46b8-847b-ce0d6cce9e2d)
 
-   2. Criar uma nova disciplina
+   2. Criar um novo curso
 
        POST /course
 
@@ -84,5 +84,41 @@
 
       ![image](https://github.com/user-attachments/assets/f998e6ce-be23-4ab4-b733-bb2ae6c1e25d)
 
+   2. Criar uma nova disciplina
+
+      POST /subject/{courseId}
+
+      #### Corpo da requisição
+   
+      ![image](https://github.com/user-attachments/assets/ee391750-97a5-466d-a6c0-f3d55fb5cff4)
+
+      #### Resposta esperada (201 CREATED)
+      
+      ![image](https://github.com/user-attachments/assets/af81d6c9-2887-4c32-a821-572db09b4bc5)
+
+      ####  Possíveis erros
+
+      - (400 BAD REQUEST)
+
+         Se faltar algum parametro obrigatório no corpo da requisição
+         
+         ![image](https://github.com/user-attachments/assets/a8aa7a76-ba34-4569-92eb-0e6d4bd7f513)
+
+      - (404 NOT FOUND)
+
+         . Se o id do curso passado como parâmetro não existir
+         
+         ![image](https://github.com/user-attachments/assets/fccc26ac-7a90-4c4c-a70c-6605f0a42ab5)
+
+         . Se o id de alguma dependência passada no corpo da requisição não existir
+
+         ![image](https://github.com/user-attachments/assets/fbe39c49-1545-420a-8919-70d877936f17)
+ 
+
+
+
+
+
+      
 
 

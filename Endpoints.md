@@ -69,20 +69,20 @@
 
    1. Consultar as disciplinas do sistema
 
-   GET /subject
-   GET /subject/{id}
+      GET /subject
+      GET /subject/{id}
 
-   #### Resposta esperada (200 OK)
+      #### Resposta esperada (200 OK)
 
-   ![image](https://github.com/user-attachments/assets/4f5b2e24-8f01-4dd1-a4f2-53317354cb8c)
+      ![image](https://github.com/user-attachments/assets/4f5b2e24-8f01-4dd1-a4f2-53317354cb8c)
 
-   #### Possíveis erros
+      #### Possíveis erros
 
-   - (404 NOT FOUND)
+      - (404 NOT FOUND)
 
-   Se o id passado como parâmetro não existir no sistema
+      Se o id passado como parâmetro não existir no sistema
 
-   ![image](https://github.com/user-attachments/assets/f998e6ce-be23-4ab4-b733-bb2ae6c1e25d)
+      ![image](https://github.com/user-attachments/assets/f998e6ce-be23-4ab4-b733-bb2ae6c1e25d)
 
 
 

@@ -114,6 +114,73 @@
 
          ![image](https://github.com/user-attachments/assets/fbe39c49-1545-420a-8919-70d877936f17)
  
+## Classe
+
+   ### Atributos
+
+   | Atributo   | Tipo     | Obrigatório | Descrição |
+   |------------|---------|-------------|------------|
+   | `id` | uuid | ❌ Não | Id atribuído pelo sistema |
+   | `name` | string | ✅ Sim | Nome da classe |
+   | `capacity` | number | ✅ Sim | Capacidade máxima da classe |
+   | `semester` | char | ✅ Sim | Semestre do qual a classe pertence (Valores aceitos: 1, 2, 3, 4, 5, 6, 7 ou 8)
+
+   ### Endpoints
+
+   1. Consultar as classes do sistema
+
+      GET /classes
+
+      GET /classes/{id}
+
+      #### Resposta esperada (200 OK)
+    
+      ![image](https://github.com/user-attachments/assets/df5b63d8-cb96-44a1-9f71-49c3bc0c6411)
+
+      #### Possíveis erros
+
+      - (404 NOT FOUND)
+
+         Se o id passado como parâmetro não existir no sistema
+
+         ![image](https://github.com/user-attachments/assets/af7df93a-6f74-47b9-b1a0-58694d776d50)
+
+   2. Criar uma nova classe
+
+      POST /classes/{courseId}
+
+      #### Corpo de requisição
+
+      ![image](https://github.com/user-attachments/assets/f02e2613-4331-41b6-bd87-3cb424300932)
+
+      #### Resposta esperada (201 CREATED)
+
+      ![image](https://github.com/user-attachments/assets/cb7b9930-e2fc-4d9a-ae4b-2877cb314319)
+
+      #### Possíveis erros
+
+         - (400 BAD REQUEST)
+
+            Se faltar algum parametro obrigatório no corpo da requisição
+          
+            ![image](https://github.com/user-attachments/assets/73dd38af-075c-417a-83d9-7ee179692bb3)
+
+         - (404 NOT FOUND)
+
+            Se o id do curso passado como parâmetro não existir
+
+            ![image](https://github.com/user-attachments/assets/12975263-23fc-4d20-984e-edbc187a57e7)
+
+## Aula
+
+   ### Atributos
+
+   | Atributo   | Tipo     | Obrigatório | Descrição |
+   |------------|---------|-------------|------------|
+   | 
+
+
+
 
 
 

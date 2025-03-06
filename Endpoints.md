@@ -177,7 +177,18 @@
 
    | Atributo   | Tipo     | Obrigatório | Descrição |
    |------------|---------|-------------|------------|
-   | 
+   | `subjectId`| uuid | ✅ Sim | Id da disciplina da qual aula está associada |
+   | `classroomId`| uuid | ✅ Sim | Id da classe da qual a aula está associada |
+   | `dates` | [data] | ✅ Sim | Programação da aula | 
+
+   ### Endpoints
+
+   1. Consultar as aulas do sistema
+
+      GET /lesson
+
+      #### Resposta esperada (200 OK)
+
 
 
 

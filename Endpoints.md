@@ -200,7 +200,9 @@
 
       | Atributo   | Tipo     | Obrigatório | Descrição |
       |------------|---------|-------------|------------|
-      | `dates` | [data] | ✅ Sim | Programação da aula |
+      | `weekday` | string | ✅ Sim | Dia da semana que a aula será ministrada |
+      | `startTime` | string | ✅ Sim | Horário previsto para a aula começar|
+      | `endTime` | string | ✅ Sim | Horário previsto para a aula terminar|
       
 
       ![image](https://github.com/user-attachments/assets/12bd2313-e4c2-4857-a565-f47403742cb2)
@@ -217,12 +219,32 @@
             
             ![image](https://github.com/user-attachments/assets/4af7d6bd-9596-4ba1-9359-88494fd415c0)
 
+            . Se o classroomId passado como parâmetro não existir
 
+            ![image](https://github.com/user-attachments/assets/76e68fca-ae90-4643-b558-0b1e75df9e57)
+
+         - (400 BAD REQUEST)
+
+            . Ao tentar relacionar uma disciplina e uma classe de diferentes semestres
+            
+            ![image](https://github.com/user-attachments/assets/20aa1a39-4782-443b-8175-4db7479fe979)
+
+            . Se weekday não for um dos valores validos (monday, tuesday, wednesday, thursday, friday, saturday, sunday)
+
+            ![image](https://github.com/user-attachments/assets/4eac96de-32fd-46ad-9c02-bce94f854830)
+
+            . Se startTime ou endTime não seguir o formato HH:mm
+
+            ![image](https://github.com/user-attachments/assets/77fbace9-2503-4d93-b47e-df97dfcb73ff)
 
 
    2. Consultar as aulas do sistema
 
       GET /lesson
+
+      #### Resposta esperada (200 OK)
+
+      ![Captura de tela 2025-03-08 214627](https://github.com/user-attachments/assets/c4d4591a-d976-4269-a52e-26e00c69f9a0)
 
       
 

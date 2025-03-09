@@ -177,14 +177,6 @@
 
 ## Aula
 
-   ### Atributos
-
-   | Atributo   | Tipo     | Obrigatório | Descrição |
-   |------------|---------|-------------|------------|
-   | `subjectId`| uuid | ✅ Sim | Id da disciplina da qual aula está associada |
-   | `classroomId`| uuid | ✅ Sim | Id da classe da qual a aula está associada |
-   | `dates` | [data] | ✅ Sim | Programação da aula | 
-
    ### Endpoints
 
    1. Criar uma nova aula
@@ -207,7 +199,7 @@
 
       ![image](https://github.com/user-attachments/assets/12bd2313-e4c2-4857-a565-f47403742cb2)
 
-      #### Resposta esperada (200 OK)
+      #### Resposta esperada (201 CREATED)
 
       ![Captura de tela 2025-03-08 214627](https://github.com/user-attachments/assets/c4d4591a-d976-4269-a52e-26e00c69f9a0)
 
@@ -246,7 +238,62 @@
 
       ![Captura de tela 2025-03-08 214627](https://github.com/user-attachments/assets/c4d4591a-d976-4269-a52e-26e00c69f9a0)
 
-      
+## Estudante
+
+   ### Endpoints
+
+   1. Registrar um novo estudante
+
+      POST /student/{courseId}
+
+      | Parâmetro   | Tipo     |  Descrição |
+      |------------|---------|-------------|
+      | `courseId` | uuid | Curso do estudante |
+
+      #### Corpo da requisição
+
+      | Atributo   | Tipo     | Obrigatório | Descrição |
+      |------------|---------|-------------|------------|
+      | `id` | uuid | ✅ Sim | Identificador escolhido pelo estudante | 
+      | `name` | string | ✅ Sim | Nome do estudante |
+
+      ![image](https://github.com/user-attachments/assets/ea51f52e-ccf1-43dd-ba65-148e4a10ab95)
+
+      #### Resposta esperada (201 CREATED)
+
+      ![image](https://github.com/user-attachments/assets/107654d9-a69e-4aa7-b594-fbf7881f7030)
+
+      #### Possíveis erros
+
+         - (404 NOT FOUND)
+
+            . Se o courseId passado não existir
+
+            ![image](https://github.com/user-attachments/assets/618347ca-391f-4150-b020-0874c8541d8e)
+
+         - (400 BAD REQUEST)
+
+            . Se o id não corresponder ao formato requerido
+
+            ![image](https://github.com/user-attachments/assets/f8ca6458-746c-4a8f-9031-e32a18ddf49b)
+
+            . Se o id já estiver sendo usado
+    
+            ![image](https://github.com/user-attachments/assets/a520cdbc-3ee8-4239-9e09-6fb0498a56e6)
+
+   2. Consultar os estudantes do sistema
+
+      GET /student
+
+      GET /student/{studentId}
+
+      | Parâmetro   | Tipo     |  Descrição |
+      |------------|---------|-------------|
+      | `studentId` | uuid | Id do student |
+
+      #### Resposta esperada (200 0K)
+
+      ![Captura de tela 2025-03-08 222849](https://github.com/user-attachments/assets/f3192ab6-03e9-440f-934b-af136ff3396a)
 
 
 

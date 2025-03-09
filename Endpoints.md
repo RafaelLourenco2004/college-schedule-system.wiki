@@ -295,6 +295,91 @@
 
       ![Captura de tela 2025-03-08 222849](https://github.com/user-attachments/assets/f3192ab6-03e9-440f-934b-af136ff3396a)
 
+## Grade Horária
+
+   ### Endpoints
+
+   1. Montar grade horaria
+
+      Gera uma proposta de grade horária com a maior quantidade possível de disciplinas sem haver conflito de horário entre elas.
+
+      GET /schedule
+
+      #### Corpo da requisição
+
+      | Atributo   | Tipo     | Obrigatório | Descrição |
+      |------------|---------|-------------|------------|
+      | `requiredLessonIds` | {} | ❌ Não | Id das aulas que o usuário deseja incluir na grade, independentemente se essas aulas fazem parte da grade com a maior quantidade de aulas atribuídas |
+      | `startTime` | string | ✅ Sim | Limite inferior da faixa horária das aulas | 
+      | `endTime` | string | ✅ Sim | Limite superior da faixa horária das aulas | 
+
+
+      ![image](https://github.com/user-attachments/assets/1b4c7f5a-6269-4690-9dee-1377114f55bc)
+
+      #### Resposta esperada (200 OK)
+
+      ![image](https://github.com/user-attachments/assets/2868bb9c-a608-4956-8e86-f93de341496f)
+
+      #### Possíveis erros
+
+         - (400 BAD REQUEST)
+
+            . Se startTime ou endTime não forem passados
+ 
+            ![image](https://github.com/user-attachments/assets/7860a73f-cd1a-45ea-b1f5-2e525ad4f820)
+
+            . Se startTime ou endTime não seguirem o padrão HH:mm
+
+            ![image](https://github.com/user-attachments/assets/17ab9ba1-2ed4-4f9e-bc10-b51fc4843ac1)
+
+## Matrícula 
+
+   ### Endpoints
+
+   1. Matricular estudante nas aulas desejadas
+
+      POST /enrollment/{studentId}
+
+      | Parâmetro   | Tipo     |  Descrição |
+      |------------|---------|-------------|
+      | `studentId` | uuid | Id do student |
+
+      #### Corpo da requisição
+
+      | Atributo   | Tipo     | Obrigatório | Descrição |
+      |------------|---------|-------------|------------|
+      | `subjectId` | uuid | ✅ Sim | Id da disciplina correspondente a aula desejada | 
+      | `classroomId` | uuid | ✅ Sim | Id da classe correspondente a aula desejada | 
+
+      ![image](https://github.com/user-attachments/assets/6726ae08-2725-4137-906b-0a83601e7193)
+
+      #### Resposta esperada (200 OK)
+
+      ![Captura de tela 2025-03-08 222849](https://github.com/user-attachments/assets/f3192ab6-03e9-440f-934b-af136ff3396a)
+
+      #### Possíveis erros 
+
+         - (404 NOT FOUND)
+
+         . Se o studentId passado não existir
+
+         ![image](https://github.com/user-attachments/assets/1b2ebc97-f04f-4bd6-8084-fa84d4ceef1a)
+
+         - (400 BAD REQUEST)
+
+         . Ao tentar matricular-se em uma disciplina da qual nem todas as dependências foram concluidas
+
+         ![image](https://github.com/user-attachments/assets/65b9c9b4-5dd2-45e7-ab24-a948025f7641)
+
+         
+
+
+
+
+
+
+
+
 
 
 

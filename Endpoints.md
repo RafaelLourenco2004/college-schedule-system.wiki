@@ -2,15 +2,6 @@
 
 ## Curso
 
-   ### Atributos
-
-   | Atributo   | Tipo     | Obrigatório | Descrição |
-   |------------|---------|-------------|------------|
-   | `id`     | uuid  | ❌ Não       | Id atribuído pelo sistema |
-   | `name`    | string  | ✅ Sim       | Nome do curso |
-   | `totalCredits` | number  | ✅ Sim       | Número de créditos que deve ser atingido para um aluno se formar em determinado curso |
-   | `acronymId` | string | ✅ Sim | Sigla que representa o curso |
-
    ### Endpoints
     
    1. Consultar os cursos do sistemas
@@ -18,6 +9,10 @@
       GET /course
 
       GET /course/{id}
+
+      | Parâmetro  | Tipo     | Descrição |
+      |------------|---------|-------------|
+      | `id`     | uuid  | Id do curso |
 
       #### Resposta esperada (200 OK)
 
@@ -37,6 +32,13 @@
 
        #### Corpo da requisição
 
+      | Atributo   | Tipo     | Obrigatório | Descrição |
+      |------------|---------|-------------|------------|
+      | `name`    | string  | ✅ Sim       | Nome do curso |
+      | `totalCredits` | number  | ✅ Sim       | Número de créditos que deve ser atingido para um aluno se formar em determinado curso |
+      | `acronymId` | string | ✅ Sim | Sigla que representa o curso |
+
+
        ![image](https://github.com/user-attachments/assets/9bfda5b4-45fd-405b-a2f3-6b7c1897b961)
 
        #### Resposta esperada (201 CREATED)
@@ -54,23 +56,17 @@
       
 ## Disciplina 
 
-   ### Atributos
-
-   | Atributo   | Tipo     | Obrigatório | Descrição |
-   |------------|---------|-------------|------------|
-   | `id`     | uuid  | ❌ Não       | Id atribuído pelo sistema |
-   | 'name'  | uuid | ✅ Sim  | Nome da disciplina |
-   | `credit` | number | ✅ Sim | Numero de créditos da disciplina que contam para a conclusão do curso |
-   | `semester` | char |  ✅ Sim | Semestre do qual a disciplina pertence (Valores aceitos: 1, 2, 3, 4, 5, 6, 7 ou 8) |
-   | `course` | object | ❌ Não | Curso do qual a disciplina pertence | 
-   | dependencies | [disciplina] | ❌ Não | Disciplinas das quais uma disciplina possui uma pré-dependencia |
-
    ### Endpoints
 
    1. Consultar as disciplinas do sistema
 
       GET /subject
+
       GET /subject/{id}
+
+      | Parâmetro   | Tipo     | Descrição |
+      |------------|---------|-------------|
+      | `id`     | uuid  |  Id do surso |
 
       #### Resposta esperada (200 OK)
 
@@ -89,6 +85,13 @@
       POST /subject/{courseId}
 
       #### Corpo da requisição
+
+      | Atributo   | Tipo     | Obrigatório | Descrição |
+      |------------|---------|-------------|------------|
+      | `name`  | uuid | ✅ Sim  | Nome da disciplina |
+      | `credit` | number | ✅ Sim | Numero de créditos da disciplina que contam para a conclusão do curso |
+      | `semester` | char |  ✅ Sim | Semestre do qual a disciplina pertence (Valores aceitos: 1, 2, 3, 4, 5, 6, 7 ou 8) |
+      | `dependenciesId` | [disciplina] | ❌ Não | Ids das disciplinas das quais uma disciplina possui uma pré-dependência |
    
       ![image](https://github.com/user-attachments/assets/ee391750-97a5-466d-a6c0-f3d55fb5cff4)
 
@@ -116,15 +119,6 @@
  
 ## Classe
 
-   ### Atributos
-
-   | Atributo   | Tipo     | Obrigatório | Descrição |
-   |------------|---------|-------------|------------|
-   | `id` | uuid | ❌ Não | Id atribuído pelo sistema |
-   | `name` | string | ✅ Sim | Nome da classe |
-   | `capacity` | number | ✅ Sim | Capacidade máxima da classe |
-   | `semester` | char | ✅ Sim | Semestre do qual a classe pertence (Valores aceitos: 1, 2, 3, 4, 5, 6, 7 ou 8)
-
    ### Endpoints
 
    1. Consultar as classes do sistema
@@ -132,6 +126,10 @@
       GET /classes
 
       GET /classes/{id}
+
+      | Parâmetro   | Tipo      | Descrição |
+      |------------|---------|-------------|
+      | `id` | uuid |  Id atribuído pelo sistema |
 
       #### Resposta esperada (200 OK)
     
@@ -150,6 +148,12 @@
       POST /classes/{courseId}
 
       #### Corpo de requisição
+
+      | Atributo   | Tipo     | Obrigatório | Descrição |
+      |------------|---------|-------------|------------|
+      | `name` | string | ✅ Sim | Nome da classe |
+      | `capacity` | number | ✅ Sim | Capacidade máxima da classe |
+      | `semester` | char | ✅ Sim | Semestre do qual a classe pertence (Valores aceitos: 1, 2, 3, 4, 5, 6, 7 ou 8)
 
       ![image](https://github.com/user-attachments/assets/f02e2613-4331-41b6-bd87-3cb424300932)
 
@@ -183,14 +187,44 @@
 
    ### Endpoints
 
-   1. Consultar as aulas do sistema
+   1. Criar uma nova aula
 
-      GET /lesson
+      POST /lesson/{subjectId}/{classroomId}
+
+      | Parâmetro   | Tipo  | Descrição |
+      |------------|---------|-------------|
+      | `subjectId`| uuid | Id da disciplina da qual aula está associada |
+      | `classroomId`| uuid | Id da classe da qual a aula está associada |
+
+      #### Corpo da requisição
+
+      | Atributo   | Tipo     | Obrigatório | Descrição |
+      |------------|---------|-------------|------------|
+      | `dates` | [data] | ✅ Sim | Programação da aula |
+      
+
+      ![image](https://github.com/user-attachments/assets/12bd2313-e4c2-4857-a565-f47403742cb2)
 
       #### Resposta esperada (200 OK)
 
+      ![Captura de tela 2025-03-08 214627](https://github.com/user-attachments/assets/c4d4591a-d976-4269-a52e-26e00c69f9a0)
+
+      #### Possíveis erros
+
+         - (404 NOT FOUND)
+
+            . Se o subjectId passado como parâmetro não existir
+            
+            ![image](https://github.com/user-attachments/assets/4af7d6bd-9596-4ba1-9359-88494fd415c0)
 
 
+
+
+   2. Consultar as aulas do sistema
+
+      GET /lesson
+
+      
 
 
 
